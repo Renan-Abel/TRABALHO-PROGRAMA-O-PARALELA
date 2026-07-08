@@ -13,11 +13,11 @@ public class Main {
         int size = args.length > 0 ? Integer.parseInt(args[0]) : 6000;
         int threads = args.length > 1 ? Integer.parseInt(args[1]) : Runtime.getRuntime().availableProcessors();
 
-        Utils.log("======================================================================");
+        
         Utils.log(" Ordenacao Paralela: Bubble Sort (Odd-Even) x Merge Sort");
         Utils.log(" Tamanho do array: " + size + " | Threads por algoritmo: " + threads);
         Utils.log(" Processadores logicos disponiveis na JVM: " + Runtime.getRuntime().availableProcessors());
-        Utils.log("======================================================================");
+        
 
         int[] baseArray = Utils.generateArray(size, 42L);
         int[] arrBubble = Utils.copyOf(baseArray);
@@ -25,9 +25,7 @@ public class Main {
 
         Utils.log("Array original (previa): " + Utils.preview(baseArray, 12));
 
-        // Todas as threads driver esperam neste latch e são liberadas
-        // juntas -- garante que os dois algoritmos comecem no mesmo
-        // instante, para uma comparação de tempo justa.
+        
         CountDownLatch startLatch = new CountDownLatch(1);
 
         Thread bubbleDriver = new Thread(() -> {
@@ -69,13 +67,13 @@ public class Main {
         bubbleDriver.join();
         mergeDriver.join();
 
-        Utils.log("\n---------------------- Verificacao de corretude ----------------------");
+        
         Utils.log("Bubble Sort ordenado corretamente? " + Utils.isSorted(arrBubble));
         Utils.log("Merge Sort ordenado corretamente?  " + Utils.isSorted(arrMerge));
         Utils.log("Previa bubble ordenado: " + Utils.preview(arrBubble, 12));
         Utils.log("Previa merge ordenado:  " + Utils.preview(arrMerge, 12));
 
-        Utils.log("\n---------------------- Resultados (execucao PARALELA e simultanea) ----------------------");
+        
         resultsLock.lock();
         try {
             for (SortStats s : results.values()) Utils.log("  " + s);
@@ -83,7 +81,7 @@ public class Main {
             resultsLock.unlock();
         }
 
-        Utils.log("\n---------------------- Linha de base sequencial (para calcular speedup) ----------------------");
+        
         int[] arrBubbleSeq = Utils.copyOf(baseArray);
         int[] arrMergeSeq = Utils.copyOf(baseArray);
 
@@ -102,13 +100,13 @@ public class Main {
         SortStats bubbleParallel = results.get("bubble");
         SortStats mergeParallel = results.get("merge");
 
-        Utils.log("\n---------------------- Speedup (sequencial / paralelo) ----------------------");
+        
         Utils.log(String.format("  Bubble Sort: %.2fx mais rapido com %d threads",
                 bubbleSeqNanos / (double) bubbleParallel.elapsedNanos, threads));
         Utils.log(String.format("  Merge Sort:  %.2fx mais rapido com %d threads",
                 mergeSeqNanos / (double) mergeParallel.elapsedNanos, threads));
 
-        Utils.log("======================================================================");
+       
     }
 
     private static void publish(String key, SortStats stats) {

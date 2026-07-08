@@ -18,15 +18,14 @@ public class ParallelBubbleSort {
         int n = arr.length;
         if (n < 2) return new Result(0, 0);
 
-        // Não faz sentido ter mais threads do que pares a comparar
+        
         int maxUsefulThreads = Math.max(1, n / 2);
         int threadCount = Math.max(1, Math.min(numThreads, maxUsefulThreads));
 
         AtomicLong comparisons = new AtomicLong(0);
         AtomicLong swaps = new AtomicLong(0);
 
-        // Barreira: sincroniza a passagem de uma fase para a outra
-        // entre todas as worker threads.
+       
         CyclicBarrier barrier = new CyclicBarrier(threadCount);
 
         Thread[] workers = new Thread[threadCount];
@@ -48,7 +47,7 @@ public class ParallelBubbleSort {
                     }
 
                     try {
-                        barrier.await(); // espera todas as threads terminarem a fase
+                        barrier.await(); 
                     } catch (InterruptedException e) {
                         Thread.currentThread().interrupt();
                         return;

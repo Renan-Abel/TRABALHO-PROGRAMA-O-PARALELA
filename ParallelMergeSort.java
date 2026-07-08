@@ -63,7 +63,7 @@ public class ParallelMergeSort {
         sortRange(mid + 1, hi, depth + 1);
 
         if (spawnedThread) {
-            leftWorker.join(); // sincronização: espera a metade esquerda terminar
+            leftWorker.join(); 
         }
 
         merge(lo, mid, hi);
